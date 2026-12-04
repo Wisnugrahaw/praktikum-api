@@ -1,0 +1,414 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Dokumentasi REST API Produk",
+        "version": "1.0.0",
+        "description": "REST API manajemen produk (Node.js, Express, MySQL) - UTS Praktikum Interoperabilitas"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:3000",
+            "description": "Local Development Server"
+        }
+    ],
+    "paths": {
+        "/api/produk": {
+            "get": {
+                "summary": "Menampilkan seluruh produk",
+                "responses": {
+                    "200": {
+                        "description": "Daftar produk berhasil diambil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response"
+                                },
+                                "example": {
+                                    "status": true,
+                                    "message": "Daftar produk berhasil diambil",
+                                    "data": [
+                                        {
+                                            "id": "P001",
+                                            "nama": "Laptop ASUS",
+                                            "harga": 7500000,
+                                            "stok": 10
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Kesalahan server",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response"
+                                },
+                                "example": {
+                                    "status": false,
+                                    "message": "Terjadi kesalahan pada server",
+                                    "data": null
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "summary": "Menambahkan produk baru",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "id",
+                                    "nama",
+                                    "harga",
+                                    "stok"
+                                ],
+                                "properties": {
+                                    "id": {
+                                        "type": "string",
+                                        "example": "P006"
+                                    },
+                                    "nama": {
+                                        "type": "string",
+                                        "example": "Webcam Logitech"
+                                    },
+                                    "harga": {
+                                        "type": "integer",
+                                        "example": 850000
+                                    },
+                                    "stok": {
+                                        "type": "integer",
+                                        "example": 12
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Produk berhasil ditambahkan",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response"
+                                },
+                                "example": {
+                                    "status": true,
+                                    "message": "Produk berhasil ditambahkan",
+                                    "data": {
+                                        "id": "P001",
+                                        "nama": "Laptop ASUS",
+                                        "harga": 7500000,
+                                        "stok": 10
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Request tidak valid",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response"
+                                },
+                                "example": {
+                                    "status": false,
+                                    "message": "Nama wajib diisi",
+                                    "data": null
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Kesalahan server",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response"
+                                },
+                                "example": {
+                                    "status": false,
+                                    "message": "Terjadi kesalahan pada server",
+                                    "data": null
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/produk/{id}": {
+            "get": {
+                "summary": "Menampilkan produk berdasarkan ID",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "description": "ID produk, contoh P001",
+                        "schema": {
+                            "type": "string",
+                            "example": "P001"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Detail produk berhasil diambil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response"
+                                },
+                                "example": {
+                                    "status": true,
+                                    "message": "Detail produk berhasil diambil",
+                                    "data": {
+                                        "id": "P001",
+                                        "nama": "Laptop ASUS",
+                                        "harga": 7500000,
+                                        "stok": 10
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Produk tidak ditemukan",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response"
+                                },
+                                "example": {
+                                    "status": false,
+                                    "message": "Produk tidak ditemukan",
+                                    "data": null
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Kesalahan server",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response"
+                                },
+                                "example": {
+                                    "status": false,
+                                    "message": "Terjadi kesalahan pada server",
+                                    "data": null
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "summary": "Mengubah data produk berdasarkan ID",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "description": "ID produk, contoh P001",
+                        "schema": {
+                            "type": "string",
+                            "example": "P001"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "nama",
+                                    "harga",
+                                    "stok"
+                                ],
+                                "properties": {
+                                    "nama": {
+                                        "type": "string",
+                                        "example": "Webcam Logitech"
+                                    },
+                                    "harga": {
+                                        "type": "integer",
+                                        "example": 850000
+                                    },
+                                    "stok": {
+                                        "type": "integer",
+                                        "example": 12
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Produk berhasil diubah",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response"
+                                },
+                                "example": {
+                                    "status": true,
+                                    "message": "Produk berhasil diubah",
+                                    "data": {
+                                        "id": "P001",
+                                        "nama": "Laptop ASUS",
+                                        "harga": 7500000,
+                                        "stok": 10
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Request tidak valid",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response"
+                                },
+                                "example": {
+                                    "status": false,
+                                    "message": "Nama wajib diisi",
+                                    "data": null
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Produk tidak ditemukan",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response"
+                                },
+                                "example": {
+                                    "status": false,
+                                    "message": "Produk tidak ditemukan",
+                                    "data": null
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Kesalahan server",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response"
+                                },
+                                "example": {
+                                    "status": false,
+                                    "message": "Terjadi kesalahan pada server",
+                                    "data": null
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Menghapus produk berdasarkan ID",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "description": "ID produk, contoh P001",
+                        "schema": {
+                            "type": "string",
+                            "example": "P001"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Produk berhasil dihapus",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response"
+                                },
+                                "example": {
+                                    "status": true,
+                                    "message": "Produk berhasil dihapus",
+                                    "data": {
+                                        "id": "P001",
+                                        "nama": "Laptop ASUS",
+                                        "harga": 7500000,
+                                        "stok": 10
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Produk tidak ditemukan",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response"
+                                },
+                                "example": {
+                                    "status": false,
+                                    "message": "Produk tidak ditemukan",
+                                    "data": null
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Kesalahan server",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response"
+                                },
+                                "example": {
+                                    "status": false,
+                                    "message": "Terjadi kesalahan pada server",
+                                    "data": null
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Response": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "boolean"
+                    },
+                    "message": {
+                        "type": "string"
+                    },
+                    "data": {
+                        "nullable": true
+                    }
+                }
+            }
+        }
+    }
+}
